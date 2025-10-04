@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegibilidade para Aposentadoria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Elegibilidade para Aposentadoria</h2>
+
+        <label for="idade">Qual é a sua idade?</label>
+        <input type="number" id="idade" placeholder="Ex: 65">
+
+        <label for="contribuicao">Quantos anos de contribuição você tem?</label>
+        <input type="number" id="contribuicao" placeholder="Ex: 30">
+
+        <button onclick="verificarAposentadoria()">Verificar</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function verificarAposentadoria() {
+            const idadeInput = document.getElementById('idade');
+            const contribuicaoInput = document.getElementById('contribuicao');
+            const resultadoDiv = document.getElementById('resultado');
+
+            const idade = parseInt(idadeInput.value);
+            const contribuicao = parseInt(contribuicaoInput.value);
+
+            if (isNaN(idade) || isNaN(contribuicao)) {
+                resultadoDiv.textContent = "Por favor, preencha ambos os campos.";
+                resultadoDiv.className = 'erro'; 
+                return; 
+            }
+            
+            if (idade >= 65 || contribuicao >= 30) {
+                resultadoDiv.textContent = "Você pode se aposentar.";
+                resultadoDiv.className = 'sucesso'; 
+            } else {
+                resultadoDiv.textContent = "Você ainda não pode se aposentar.";
+                resultadoDiv.className = 'erro'; 
+            }
+        }
+    </script>
+
+</body>
+</html>
